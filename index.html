@@ -46,8 +46,8 @@
   --sky-sub: #3d3833;
   --sky-kicker: #9a3b1e;
   --sky-rule: rgba(27, 25, 23, 0.18);
-  --sky-scrim: radial-gradient(ellipse 88% 82% at 24% 48%, rgba(251, 247, 238, 0.78) 0%, rgba(251, 247, 238, 0.36) 54%, rgba(251, 247, 238, 0) 100%);
-  --sky-shadow: 0 1px 18px rgba(255, 252, 245, 0.55);
+  --sky-scrim: radial-gradient(ellipse 92% 88% at 24% 48%, rgba(251, 247, 238, 0.84) 0%, rgba(251, 247, 238, 0.44) 56%, rgba(251, 247, 238, 0) 100%);
+  --sky-shadow: 0 1px 18px rgba(255, 252, 245, 0.6);
 
   --topbar-h: 52px;
   --footer-h: 58px;
@@ -56,11 +56,11 @@
 /* When 3D camera looks into deeper twilight / high-altitude azure / ocean dusk sky */
 [data-sky-tone="dark"] {
   --sky-fg: #fffdf9;
-  --sky-sub: rgba(255, 250, 242, 0.90);
+  --sky-sub: rgba(255, 250, 242, 0.92);
   --sky-kicker: #ffd599;
-  --sky-rule: rgba(255, 250, 240, 0.26);
-  --sky-scrim: radial-gradient(ellipse 88% 82% at 24% 48%, rgba(20, 24, 31, 0.54) 0%, rgba(20, 24, 31, 0.22) 56%, rgba(20, 24, 31, 0) 100%);
-  --sky-shadow: 0 2px 24px rgba(12, 16, 24, 0.52);
+  --sky-rule: rgba(255, 250, 240, 0.28);
+  --sky-scrim: radial-gradient(ellipse 92% 88% at 24% 48%, rgba(12, 18, 28, 0.64) 0%, rgba(12, 18, 28, 0.28) 58%, rgba(12, 18, 28, 0) 100%);
+  --sky-shadow: 0 2px 24px rgba(8, 12, 20, 0.58);
 }
 
 *, *::before, *::after {
@@ -302,19 +302,23 @@ body:not(.boring-slide-mode)::before {
 }
 
 .quiet-tool-btn {
-  min-height: 32px;
-  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
   white-space: nowrap;
   flex-shrink: 0;
   border-radius: 999px;
   border: 1px solid rgba(28, 25, 23, 0.13);
-  background: rgba(251, 248, 241, 0.76);
+  background: rgba(251, 248, 241, 0.80);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #44403c;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -396,13 +400,29 @@ body.boring-slide-mode .scene-stage {
 
 .beat-panel.is-current-beat {
   display: flex;
-  animation: beatReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: beatReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.beat-panel.is-current-beat > * {
+  animation: beatChildRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.beat-panel.is-current-beat > *:nth-child(1) { animation-delay: 0.00s; }
+.beat-panel.is-current-beat > *:nth-child(2) { animation-delay: 0.03s; }
+.beat-panel.is-current-beat > *:nth-child(3) { animation-delay: 0.06s; }
+.beat-panel.is-current-beat > *:nth-child(4) { animation-delay: 0.09s; }
+.beat-panel.is-current-beat > *:nth-child(5) { animation-delay: 0.12s; }
+.beat-panel.is-current-beat > *:nth-child(6) { animation-delay: 0.14s; }
+
 @keyframes beatReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes beatChildRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -1233,6 +1253,11 @@ body.subtitles-on .subtitle-ribbon {
    Bottom 62vh = Clean Warm Linen Sheet (Zero Horizontal Overflow, >=14px Text!)
    ========================================================================== */
 @media (max-width: 860px) {
+  :root {
+    --topbar-h: 44px;
+    --footer-h: 54px;
+  }
+
   .hide-mobile,
   #btn-speed,
   #btn-voice {
@@ -1242,10 +1267,11 @@ body.subtitles-on .subtitle-ribbon {
   .quiet-topbar {
     height: 44px;
     padding: 0 10px;
+    background: linear-gradient(180deg, rgba(18, 22, 30, 0.34) 0%, rgba(18, 22, 30, 0) 100%);
   }
 
   .chapter-trigger {
-    max-width: 54vw;
+    max-width: 56vw;
     padding: 4px 10px;
     font-size: 12px;
     gap: 5px;
@@ -1256,51 +1282,102 @@ body.subtitles-on .subtitle-ribbon {
   }
 
   .quiet-tool-btn {
-    min-height: 28px;
-    padding: 0 8px;
+    height: 28px;
+    padding: 0 9px;
     font-size: 11.5px;
   }
 
+  /* Upper 32vh = unobstructed 3D stage; Lower 32vh..bottom = clean flat linen reading sheet */
   body:not(.boring-slide-mode)::before {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 36%, rgba(248, 243, 233, 0.85) 45%, rgba(248, 243, 233, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, #faf6ee 32.5%, #faf6ee 100%);
   }
 
-  /* On mobile bottom sheet, sky text sits over warm linen card -> dark crisp ink */
   body:not(.boring-slide-mode) {
     --sky-fg: #1b1917;
-    --sky-sub: #3d3833;
-    --sky-kicker: #9a3b1e;
-    --sky-rule: rgba(27, 25, 23, 0.15);
+    --sky-sub: #332f2b;
+    --sky-kicker: #a23b1e;
+    --sky-rule: rgba(27, 25, 23, 0.14);
     --sky-shadow: none;
   }
 
+  /* Subtitles sit at the bottom edge of the 3D stage — NEVER overlapping the reading text below */
+  .subtitle-ribbon {
+    top: calc(32vh - 42px);
+    bottom: auto;
+    z-index: 22;
+    padding: 0 10px;
+  }
+
+  .subtitle-line {
+    max-width: 100%;
+    font-size: 11.5px;
+    line-height: 1.38;
+    padding: 4px 11px;
+    border-radius: 10px;
+    background: rgba(20, 18, 16, 0.80);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   body:not(.boring-slide-mode) #stage-viewport {
-    top: 39vh;
+    top: 32vh;
+    bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
     align-items: flex-start;
-    padding: 4px 12px clamp(50px, 6.5vh, 62px);
+    padding: 0;
+    background: #faf6ee;
+    border-top: 1px solid rgba(28, 25, 23, 0.10);
+    box-shadow: 0 -6px 24px rgba(18, 16, 14, 0.10);
     pointer-events: auto;
   }
 
+  body.subtitles-on:not(.boring-slide-mode) #stage-viewport {
+    padding-bottom: 18px;
+  }
+
+  .scene-stage {
+    padding: 0;
+  }
+
+  /* Flat edge-to-edge editorial paper without nested box-in-box clutter */
   .editorial-column,
   .editorial-column.editorial-wide {
     width: 100%;
-    background: rgba(251, 248, 241, 0.95);
-    border: 1px solid rgba(28, 25, 23, 0.14);
-    border-radius: 16px;
-    padding: 14px 14px;
-    box-shadow: 0 10px 28px rgba(20, 18, 15, 0.15);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 18px 18px 26px;
+    box-shadow: none;
+  }
+
+  .beat-panel {
+    gap: 12px;
   }
 
   .display-title {
-    font-size: clamp(1.35rem, 5.4vw, 1.72rem);
+    font-size: clamp(1.38rem, 5.6vw, 1.72rem);
+    line-height: 1.3;
   }
 
   .display-title-xl {
-    font-size: clamp(1.55rem, 6.2vw, 2rem);
+    font-size: clamp(1.56rem, 6.4vw, 1.98rem);
+  }
+
+  .editorial-lead {
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #292524;
+  }
+
+  .hairline-item {
+    font-size: 14.5px;
+    line-height: 1.64;
+    padding: 9px 0;
   }
 
   .hero-stat {
-    font-size: clamp(2rem, 8.5vw, 2.75rem);
+    font-size: clamp(2.1rem, 8.8vw, 2.8rem);
   }
 
   body:not(.boring-slide-mode) .hero-stat.stat-crimson { color: var(--crimson); }
@@ -1308,36 +1385,31 @@ body.subtitles-on .subtitle-ribbon {
   body:not(.boring-slide-mode) .hero-stat.stat-pine { color: var(--pine); }
 
   .kicker {
-    font-size: 12px;
+    font-size: 11.5px;
     letter-spacing: 0.08em;
   }
 
-  /* Narrow tables: keep every column readable, let the table scroll sideways inside its own frame */
+  .paper-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .editorial-table th {
     white-space: nowrap;
   }
 
   .editorial-table td {
-    min-width: 5.2em;
-  }
-
-  body.subtitles-on:not(.boring-slide-mode) #stage-viewport {
-    padding-bottom: 104px;
-  }
-
-  .subtitle-line {
-    font-size: 12.5px;
-    line-height: 1.5;
-    padding: 6px 14px;
-    border-radius: 14px;
+    min-width: 5.5em;
   }
 
   .editorial-column .paper-sheet {
-    background: rgba(255, 253, 249, 0.7);
+    background: #f3ede0;
+    border: 1px solid rgba(28, 25, 23, 0.08);
+    border-radius: 12px;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    padding: 12px;
+    padding: 13px 13px;
   }
 
   .paper-grid-2,
@@ -1345,20 +1417,30 @@ body.subtitles-on .subtitle-ribbon {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .quiet-footer {
+    background: rgba(250, 246, 238, 0.96);
+    border-top: 1px solid rgba(28, 25, 23, 0.10);
+  }
+
+  .folio-counter {
+    color: #292524;
+  }
+
   .world-pin {
     padding: 3px 8px;
   }
   .world-pin-label {
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .world-pin-sub {
-    font-size: 10px;
+    font-size: 9.5px;
   }
 }
 
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .beat-panel.is-current-beat {
+  .beat-panel.is-current-beat,
+  .beat-panel.is-current-beat > * {
     animation: none;
   }
 }
@@ -2239,24 +2321,37 @@ window.NARRATOR_TRACKS = {
 
       // 4: Stratosphere / Curved Earth Orbit (#tower-4 surpassing!)
       if (id < 4.5) {
-        vec3 spaceCol = vec3(0.05, 0.11, 0.24);
-        vec3 limbCol = vec3(0.36, 0.66, 0.98);
+        vec3 spaceCol = vec3(0.03, 0.06, 0.14);
+        vec3 limbCol = vec3(0.32, 0.68, 1.0);
         // Curved Earth horizon arc based on x-offset
-        float earthHorizon = -0.05 - 0.11 * (rd.x * rd.x);
-        float limb = exp(-abs(y - earthHorizon) * 14.0);
+        float earthHorizon = -0.06 - 0.12 * (rd.x * rd.x);
+        float limb = exp(-abs(y - earthHorizon) * 18.0);
+        float outerGlow = exp(-abs(y - earthHorizon) * 5.2) * 0.28;
         if (y > earthHorizon) {
-          vec3 upper = mix(vec3(0.14, 0.34, 0.64), spaceCol, smoothstep(earthHorizon, earthHorizon + 0.55, y));
-          return upper + limbCol * limb * 0.55;
+          vec3 upper = mix(vec3(0.11, 0.28, 0.58), spaceCol, smoothstep(earthHorizon, earthHorizon + 0.42, y));
+          // Subtle crisp circular starfield in upper stratosphere
+          vec2 starUv = vec2(az * 64.0, y * 110.0);
+          vec2 starGrid = floor(starUv);
+          vec2 starF = fract(starUv) - 0.5;
+          float starHash = hash21(starGrid);
+          float twinkle = 0.65 + 0.35 * sin(t * 2.2 + starHash * 40.0);
+          float starShape = smoothstep(0.16, 0.02, length(starF));
+          float star = step(0.986, starHash) * starShape * smoothstep(earthHorizon + 0.08, earthHorizon + 0.38, y) * twinkle;
+          return upper + limbCol * (limb * 0.72 + outerGlow) + vec3(0.95, 0.97, 1.0) * star * 0.9;
         } else {
           float depth = earthHorizon - y;
-          vec2 ep = vec2(rd.x / max(depth + 0.18, 0.18), 1.0 / max(depth + 0.12, 0.12)) * 1.4;
-          float clouds = smoothstep(0.42, 0.78, fbm3(ep + vec2(t * 0.05, -t * 0.02)));
-          float shadow = smoothstep(0.42, 0.78, fbm3(ep + vec2(0.06, 0.05) + vec2(t * 0.05, -t * 0.02)));
-          vec3 ocean = mix(vec3(0.08, 0.26, 0.50), vec3(0.16, 0.42, 0.66), fbm3(ep * 0.5));
-          ocean *= (1.0 - shadow * 0.35);
-          vec3 cloudLit = vec3(0.98, 0.95, 0.90);
-          vec3 surface = mix(ocean, cloudLit, clouds * 0.88);
-          return mix(limbCol * 0.92, surface, smoothstep(0.0, 0.12, depth));
+          vec2 ep = vec2(rd.x / max(depth + 0.16, 0.16), 1.0 / max(depth + 0.10, 0.10)) * 1.6;
+          float cloudsA = smoothstep(0.40, 0.76, fbm3(ep + vec2(t * 0.045, -t * 0.015)));
+          float cloudsB = smoothstep(0.46, 0.82, fbm3(ep * 2.1 - vec2(t * 0.03, t * 0.02)));
+          float clouds = clamp(cloudsA * 0.72 + cloudsB * 0.45, 0.0, 1.0);
+          float shadow = smoothstep(0.42, 0.78, fbm3(ep + vec2(0.05, 0.04) + vec2(t * 0.045, -t * 0.015)));
+          vec3 deepOcean = vec3(0.04, 0.16, 0.36);
+          vec3 midOcean = vec3(0.10, 0.34, 0.58);
+          vec3 ocean = mix(deepOcean, midOcean, fbm3(ep * 0.55));
+          ocean *= (1.0 - shadow * 0.40);
+          vec3 cloudLit = vec3(0.99, 0.97, 0.93);
+          vec3 surface = mix(ocean, cloudLit, clouds * 0.90);
+          return mix(limbCol * 0.98, surface, smoothstep(0.0, 0.10, depth));
         }
       }
 
@@ -2376,7 +2471,10 @@ window.NARRATOR_TRACKS = {
         vec3 colB = evalBiome(uBiomeB, rd, uCamPos, uTime);
         col = mix(colA, colB, uBiomeMix);
       }
-      gl_FragColor = vec4(col, 1.0);
+      // Subtle cinema vignette (skip pure white office-flat opening)
+      float isFlat = step(uBiomeA, 0.5) * (1.0 - uBiomeMix);
+      float vig = 1.0 - dot(vUv * 0.55, vUv * 0.55) * 0.28 * (1.0 - isFlat);
+      gl_FragColor = vec4(col * vig, 1.0);
     }
   `;
 
@@ -2415,22 +2513,52 @@ window.NARRATOR_TRACKS = {
       vec3 H = normalize(L + V);
 
       float ndl = max(dot(N, L), 0.0);
+      float backNdl = max(dot(N, normalize(vec3(-L.x, 0.35, -L.z))), 0.0);
       float hemi = N.y * 0.5 + 0.5;
       vec3 ambient = mix(uGroundTint, uSkyTint, hemi);
 
-      float specPow = mix(24.0, 72.0, uMetallic);
-      float spec = pow(max(dot(N, H), 0.0), specPow) * mix(0.14, 0.65, uMetallic);
-      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.18;
+      float specPow = mix(28.0, 88.0, uMetallic);
+      float spec = pow(max(dot(N, H), 0.0), specPow) * mix(0.18, 0.78, uMetallic);
+      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.6);
+      float rim = fresnel * mix(0.24, 0.42, uMetallic);
 
       vec3 base = uColor;
-      vec3 lit = base * (ambient * 0.68 + vec3(1.0, 0.95, 0.86) * ndl * 0.72)
-               + mix(vec3(1.0, 0.96, 0.90), base * 1.35, uMetallic) * spec
-               + uSkyTint * fresnel;
+      vec3 lit = base * (ambient * 0.64 + vec3(1.0, 0.95, 0.86) * ndl * 0.74 + uGroundTint * backNdl * 0.18)
+               + mix(vec3(1.0, 0.96, 0.90), base * 1.38, uMetallic) * spec
+               + mix(uSkyTint, vec3(1.0, 0.92, 0.78), 0.35) * rim;
 
       float dist = length(uCamPos - vWorldPos);
-      float fog = 1.0 - exp(-max(dist - 8.0, 0.0) * 0.032);
-      vec3 finalCol = mix(lit, uFogCol, clamp(fog, 0.0, 0.75));
+      float fog = 1.0 - exp(-max(dist - 8.0, 0.0) * 0.030);
+      vec3 finalCol = mix(lit, uFogCol, clamp(fog, 0.0, 0.72));
       gl_FragColor = vec4(finalCol, uOpacity);
+    }
+  `;
+
+  const PT_VS = `
+    attribute vec3 aPos;
+    attribute float aSize;
+    attribute vec3 aCol;
+    uniform mat4 uVP;
+    uniform float uDpr;
+    varying vec3 vCol;
+    void main() {
+      vCol = aCol;
+      vec4 wp = uVP * vec4(aPos, 1.0);
+      gl_Position = wp;
+      gl_PointSize = clamp(aSize * uDpr / max(wp.w * 0.16, 0.45), 2.0, 26.0);
+    }
+  `;
+
+  const PT_FS = `
+    precision mediump float;
+    varying vec3 vCol;
+    uniform float uAlpha;
+    void main() {
+      vec2 c = gl_PointCoord - 0.5;
+      float d = dot(c, c);
+      if (d > 0.25) discard;
+      float glow = exp(-d * 13.0);
+      gl_FragColor = vec4(vCol, glow * uAlpha);
     }
   `;
 
@@ -2775,6 +2903,7 @@ window.NARRATOR_TRACKS = {
 
       this.bgProg = link(BG_VS, BG_FS);
       this.meshProg = link(MESH_VS, MESH_FS);
+      this.ptProg = link(PT_VS, PT_FS);
       if (!this.bgProg || !this.meshProg) {
         this.gl = null;
         this.ctx2d = this.canvas.getContext('2d');
@@ -2813,12 +2942,30 @@ window.NARRATOR_TRACKS = {
         uOpacity: gl.getUniformLocation(this.meshProg, 'uOpacity')
       };
 
+      if (this.ptProg) {
+        this.ptLoc = {
+          aPos: gl.getAttribLocation(this.ptProg, 'aPos'),
+          aSize: gl.getAttribLocation(this.ptProg, 'aSize'),
+          aCol: gl.getAttribLocation(this.ptProg, 'aCol'),
+          uVP: gl.getUniformLocation(this.ptProg, 'uVP'),
+          uDpr: gl.getUniformLocation(this.ptProg, 'uDpr'),
+          uAlpha: gl.getUniformLocation(this.ptProg, 'uAlpha')
+        };
+        this.ptMax = 120;
+        this.ptPosArr = new Float32Array(this.ptMax * 3);
+        this.ptSizeArr = new Float32Array(this.ptMax);
+        this.ptColArr = new Float32Array(this.ptMax * 3);
+        this.ptPosBuf = gl.createBuffer();
+        this.ptSizeBuf = gl.createBuffer();
+        this.ptColBuf = gl.createBuffer();
+      }
+
       // Fullscreen quad VBO
       this.quadBuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
 
-      // Upload procedural 3D meshes once (<2ms)
+      // Upload procedural 3D meshes once (<3ms)
       const upload = (geo) => {
         const pb = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, pb);
@@ -2831,12 +2978,12 @@ window.NARRATOR_TRACKS = {
 
       this.geos = {
         box: upload(buildBoxGeo()),
-        cyl: upload(buildCylinderGeo(0.5, 0.5, 22, false)),
-        cone: upload(buildCylinderGeo(0.02, 0.55, 20, false)),
-        coolingTower: upload(buildCylinderGeo(0.42, 0.55, 24, true)),
-        torus: upload(buildTorusGeo(1.0, 0.065, 36, 12)),
-        thickTorus: upload(buildTorusGeo(1.0, 0.13, 30, 12)),
-        sphere: upload(buildSphereGeo(12, 18)),
+        cyl: upload(buildCylinderGeo(0.5, 0.5, 32, false)),
+        cone: upload(buildCylinderGeo(0.02, 0.55, 28, false)),
+        coolingTower: upload(buildCylinderGeo(0.42, 0.55, 32, true)),
+        torus: upload(buildTorusGeo(1.0, 0.062, 56, 18)),
+        thickTorus: upload(buildTorusGeo(1.0, 0.125, 44, 16)),
+        sphere: upload(buildSphereGeo(20, 28)),
         octa: upload(buildOctahedronGeo()),
         gear12: upload(buildGearGeo(12)),
         gear8: upload(buildGearGeo(8)),
@@ -3071,8 +3218,10 @@ window.NARRATOR_TRACKS = {
       const W = this.width, H = this.height;
       if (this.isMobile()) {
         const stage = document.getElementById('stage-viewport');
-        const top = 50;
-        const bottom = stage ? Math.max(top + 120, stage.getBoundingClientRect().top - 4) : H * 0.38;
+        const subs = document.body.classList.contains('subtitles-on') ? 40 : 4;
+        const top = 46;
+        const rawBot = stage ? stage.getBoundingClientRect().top : H * 0.32;
+        const bottom = Math.max(top + 96, rawBot - subs);
         return { x0: 10, x1: W - 10, y0: top, y1: bottom };
       }
       const panel = document.querySelector('.beat-panel.is-current-beat');
@@ -3244,10 +3393,101 @@ window.NARRATOR_TRACKS = {
         this.renderRigMeshes(t, activeBiome);
         this.boxCollect = false;
         if (this.boxAcc) this.lastBox = this.boxAcc;
+
+        // Pass 2.5: Dynamic Glowing Capital-Flow & Atmospheric Particles
+        if (this.ptProg) {
+          this.renderFlowParticles(t, activeBiome);
+        }
       }
 
       // Pass 3: Project 3D Spatial Pins to 2D Retina DOM Coordinates
       this.updateProjectedPins(eye);
+    }
+
+    renderFlowParticles(t, activeBiome) {
+      const gl = this.gl;
+      const pos = this.ptPosArr;
+      const sz = this.ptSizeArr;
+      const col = this.ptColArr;
+      let count = 0;
+      const cx = 2.2;
+
+      if (this.rig === 'armillary-loop' || activeBiome === 4) {
+        // Capital pulses flowing between center core and 8 planetary nodes!
+        const C = [cx, 2.2, 0];
+        for (let i = 0; i < 64; i++) {
+          const nodeIdx = i % 8;
+          const phase = ((t * 0.48 + (i / 64) * 3.7) % 1.0);
+          const np = this.orbitNodePos(nodeIdx, t);
+          const dir = (i % 2 === 0) ? phase : (1.0 - phase);
+          pos[count * 3]     = C[0] + (np[0] - C[0]) * dir;
+          pos[count * 3 + 1] = C[1] + (np[1] - C[1]) * dir + Math.sin(phase * Math.PI) * 0.18;
+          pos[count * 3 + 2] = C[2] + (np[2] - C[2]) * dir;
+          sz[count] = 9.0 + Math.sin(phase * Math.PI) * 7.0;
+          if (i % 2 === 0) {
+            col[count * 3] = 1.0; col[count * 3 + 1] = 0.84; col[count * 3 + 2] = 0.36;
+          } else {
+            col[count * 3] = 0.42; col[count * 3 + 1] = 0.94; col[count * 3 + 2] = 0.82;
+          }
+          count++;
+        }
+      } else if (activeBiome === 2) {
+        // Wheat Valley: golden cashflow particles flowing along aqueduct when riverHealth > 0.15
+        const health = this.params.riverHealth;
+        for (let i = 0; i < 56; i++) {
+          const p = ((t * (0.28 + 0.32 * health) + i * 0.055) % 1.0);
+          const ang = p * Math.PI * 2;
+          const rad = 1.6 + Math.sin(i * 1.7) * 0.45;
+          pos[count * 3]     = cx + Math.cos(ang) * rad;
+          pos[count * 3 + 1] = 0.8 + (1.0 - health) * (i % 5) * 0.35 + Math.sin(t * 2.0 + i) * 0.14;
+          pos[count * 3 + 2] = Math.sin(ang) * rad * 0.7;
+          sz[count] = 8.0 + health * 6.0;
+          col[count * 3] = 1.0; col[count * 3 + 1] = 0.86 * health + 0.45 * (1 - health); col[count * 3 + 2] = 0.34;
+          count++;
+        }
+      } else {
+        // Atmospheric rising embers, sea bubbles, spillway mist, or studio sun-dust
+        const N = 48;
+        for (let i = 0; i < N; i++) {
+          const seed = i * 1.618;
+          const cycle = (t * 0.18 + (seed % 1.0)) % 1.0;
+          pos[count * 3]     = cx + Math.sin(seed * 7.3 + t * 0.4) * 3.2;
+          pos[count * 3 + 1] = 0.2 + cycle * 4.0;
+          pos[count * 3 + 2] = Math.cos(seed * 5.1 - t * 0.3) * 2.4;
+          sz[count] = 5.5 + Math.sin(cycle * Math.PI) * 6.5;
+          if (activeBiome === 5) {
+            col[count * 3] = 0.55; col[count * 3 + 1] = 0.94; col[count * 3 + 2] = 0.90;
+          } else {
+            col[count * 3] = 1.0; col[count * 3 + 1] = 0.88; col[count * 3 + 2] = 0.56;
+          }
+          count++;
+        }
+      }
+
+      if (count <= 0) return;
+      gl.depthMask(false);
+      gl.useProgram(this.ptProg);
+      gl.uniformMatrix4fv(this.ptLoc.uVP, false, this.mVP);
+      gl.uniform1f(this.ptLoc.uDpr, this.dpr);
+      gl.uniform1f(this.ptLoc.uAlpha, activeBiome === 4 ? 0.92 : 0.76);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.ptPosBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, pos.subarray(0, count * 3), gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(this.ptLoc.aPos);
+      gl.vertexAttribPointer(this.ptLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.ptSizeBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, sz.subarray(0, count), gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(this.ptLoc.aSize);
+      gl.vertexAttribPointer(this.ptLoc.aSize, 1, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.ptColBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, col.subarray(0, count * 3), gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(this.ptLoc.aCol);
+      gl.vertexAttribPointer(this.ptLoc.aCol, 3, gl.FLOAT, false, 0, 0);
+
+      gl.drawArrays(gl.POINTS, 0, count);
+      gl.depthMask(true);
     }
 
     renderBirds(cx, cy, cz, t, count = 7) {
@@ -3654,9 +3894,15 @@ window.NARRATOR_TRACKS = {
 
         // Anchor must live in the open 3D area (never under the text column / mobile sheet)
         const visible = mob
-          ? (sy > 40 && sy < free.y1 + 6 && sx > -20 && sx < W + 20)
+          ? (sy > 44 && sy < free.y1 && sx > 6 && sx < W - 6)
           : (sx > free.x0 - 48 && sx < W - 8 && sy > 56 && sy < H - 64);
         if (!visible) {
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+          continue;
+        }
+        // On narrow mobile 32vh viewports, show at most 3 key pins (prioritizing selected) to keep 3D sculpture visible!
+        if (mob && this.pinSpecs.length > 3 && !p.selected && items.length >= 3) {
           el.style.opacity = '0';
           el.style.pointerEvents = 'none';
           continue;
@@ -7027,6 +7273,7 @@ description: 什麼時候用它   # ⬅ 決定何時自動觸發讀入
     applyBeatState(isSceneMount = false, snapCamera = false) {
       const scene = this.currentScene();
       if (!scene) return;
+      if (this.stageViewport) this.stageViewport.scrollTop = 0;
       const stageEl = this.stageViewport.firstElementChild;
 
       // Fake boring slide mode ONLY on s01 Beat 0!
