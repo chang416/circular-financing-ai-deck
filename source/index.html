@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>循環融資與 AI 進階應用 — 互動電影級 3D 簡報</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf8f4'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23b9321b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%232d5cc7' stroke-width='3.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="theme-light">
+  <div id="app" class="app-root">
+    <!-- 全螢幕 100vw x 100vh 電影級 3D 世界 -->
+    <canvas id="webgl-canvas" aria-label="3D 電影級簡報畫面"></canvas>
+
+    <!-- 3D 空間極簡編輯部字標（僅顯示當前焦點物件，零重疊黑膠囊） -->
+    <div id="spatial-labels" class="spatial-labels" aria-hidden="true"></div>
+
+    <!-- 極簡無框電影排版層（一句話大標＋單行纖細互動列） -->
+    <main id="stage-overlay" class="stage-overlay" aria-live="polite"></main>
+
+    <!-- 電影口語講解字幕（隨每一拍即時更新，按 C 可隱藏成純淨簡報模式） -->
+    <div id="cinema-subtitle" class="cinema-subtitle is-hidden" aria-live="polite">
+      <div class="cinema-subtitle__inner">
+        <span id="subtitle-beat-tag" class="cinema-subtitle__tag">01 · 1/2</span>
+        <p id="subtitle-text" class="cinema-subtitle__text"></p>
+      </div>
+    </div>
+
+    <!-- 可選展開：本幕原始數據核對卡（只在按下「數據」時輕巧浮現，絕不常駐佔空間） -->
+    <aside id="facts-popover" class="facts-popover" hidden aria-label="本幕原始數據核對">
+      <div class="facts-popover__head">
+        <strong id="facts-title">本幕原始數據核對</strong>
+        <button id="btn-close-facts" class="facts-close" type="button" aria-label="關閉數據核對">✕</button>
+      </div>
+      <ul id="facts-list" class="facts-list"></ul>
+    </aside>
+
+    <!-- 真正打破第四面牆：100% 素白傳統投影片（無現代卡片陰影、無劇透清單） -->
+    <section id="boring-slide-gate" class="boring-slide" aria-label="開場投影片">
+      <div class="boring-slide__canvas" id="boring-sheet">
+        <div class="boring-slide__bluebar"></div>
+        <div class="boring-slide__frame" id="boring-frame">
+          <span class="bh bh-tl"></span><span class="bh bh-tc"></span><span class="bh bh-tr"></span>
+          <span class="bh bh-bl"></span><span class="bh bh-bc"></span><span class="bh bh-br"></span>
+
+          <p class="boring-slide__kicker">金融基礎教學・第二講｜循環融資與 AI 進階應用</p>
+          <h1 class="boring-slide__h1" id="boring-h1">輝達股價走勢（2026 年 11 月）</h1>
+
+          <div class="boring-slide__chart-wrap">
+            <div class="boring-slide__legend"><span class="boring-legend-swatch"></span>數列 1：收盤價（美元）</div>
+            <svg viewBox="0 0 760 270" class="boring-svg" aria-hidden="true">
+              <line x1="64" y1="36" x2="726" y2="36" stroke="#d9dde3" stroke-width="1"/>
+              <line x1="64" y1="100" x2="726" y2="100" stroke="#d9dde3" stroke-width="1"/>
+              <line x1="64" y1="164" x2="726" y2="164" stroke="#d9dde3" stroke-width="1"/>
+              <line x1="64" y1="228" x2="726" y2="228" stroke="#9aa3b2" stroke-width="1.2"/>
+              <text x="16" y="40" fill="#6b7280" font-size="13">$165</text>
+              <text x="16" y="104" fill="#6b7280" font-size="13">$150</text>
+              <text x="16" y="168" fill="#6b7280" font-size="13">$135</text>
+              <text x="8" y="232" fill="#6b7280" font-size="13">$125</text>
+              <polyline fill="none" stroke="#3b82f6" stroke-width="2.6" points="110,58 205,70 300,82 395,98 490,118 585,138 680,224"/>
+              <circle cx="110" cy="58" r="3.5" fill="#3b82f6"/>
+              <circle cx="205" cy="70" r="3.5" fill="#3b82f6"/>
+              <circle cx="300" cy="82" r="3.5" fill="#3b82f6"/>
+              <circle cx="395" cy="98" r="3.5" fill="#3b82f6"/>
+              <circle cx="490" cy="118" r="3.5" fill="#3b82f6"/>
+              <circle cx="585" cy="138" r="3.5" fill="#3b82f6"/>
+              <circle cx="680" cy="224" r="4.5" fill="#3b82f6"/>
+              <text x="100" y="252" fill="#6b7280" font-size="12">W1</text>
+              <text x="195" y="252" fill="#6b7280" font-size="12">W2</text>
+              <text x="290" y="252" fill="#6b7280" font-size="12">W3</text>
+              <text x="385" y="252" fill="#6b7280" font-size="12">W4</text>
+              <text x="480" y="252" fill="#6b7280" font-size="12">W5</text>
+              <text x="575" y="252" fill="#6b7280" font-size="12">W6</text>
+              <text x="662" y="252" fill="#6b7280" font-size="12">11/20</text>
+            </svg>
+          </div>
+
+          <div class="boring-slide__footer">
+            <span>點擊畫面或按 → 開始</span>
+            <button id="btn-enter-muted" class="boring-mute-link" type="button">靜音進入</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 極致克制底部細長導覽列（滑鼠靜止 3 秒自動優雅隱沒，零右上角按鈕雜訊） -->
+    <div id="hud-chrome" class="hud-chrome is-hidden">
+      <div class="hud-corner-act">
+        <span id="hud-act-label" class="hud-act-text">01 · 開場</span>
+      </div>
+
+      <nav class="hud-bottom-bar" aria-label="場景導覽與播放控制">
+        <button id="btn-prev" class="hud-icon" type="button" aria-label="上一步">←</button>
+        <div class="hud-rail">
+          <div class="hud-rail__track">
+            <div id="hud-progress-fill" class="hud-rail__fill"></div>
+            <div id="hud-autoplay-bar" class="hud-rail__auto"></div>
+          </div>
+          <div id="hud-dots" class="hud-rail__dots"></div>
+        </div>
+        <button id="btn-next" class="hud-icon" type="button" aria-label="下一步">→</button>
+
+        <span class="hud-divider" aria-hidden="true"></span>
+        <span id="hud-counter" class="hud-counter tabular">01 / 12</span>
+
+        <div class="hud-tools">
+          <button id="btn-subtitle" class="hud-tool is-active" type="button" title="口語講解字幕 (C)" aria-pressed="true">字幕</button>
+          <button id="btn-facts" class="hud-tool" type="button" title="本幕原始數據核對 (D)" aria-pressed="false">數據</button>
+          <button id="btn-autoplay" class="hud-tool" type="button" title="自動播放 (A)" aria-pressed="false">自動</button>
+          <button id="btn-audio" class="hud-tool is-active" type="button" title="音效開關 (M)" aria-pressed="true">音效</button>
+          <button id="btn-fullscreen" class="hud-tool" type="button" title="全螢幕 (F)">全螢幕</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
